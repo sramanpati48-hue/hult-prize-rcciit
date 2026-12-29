@@ -23,18 +23,18 @@ export default function Opening() {
           </div>
         </div>
 
-        <p data-big aria-hidden className="absolute inset-x-0 bottom-[calc(1rem+4.5vw)] whitespace-nowrap text-center text-[22.5vw] leading-[.8] tracking-[-0.065em]">
+        <p data-big aria-hidden className="absolute inset-x-0 bottom-[calc(1rem+4.5vw)] whitespace-nowrap text-center text-[22.5vw] leading-[.8] tracking-[-0.065em] short:left-[46%] short:text-[11vw]">
           hult prize
         </p>
 
-        <div data-dock data-at="0" data-turn="-0.45" data-roll="-0.14" className={`${dock} left-1/2 top-[64%] w-[52vw] md:left-[54%] md:top-[46%] md:w-[min(60svh,42vw)]`}>
+        <div data-dock data-at="0" data-turn="-0.45" data-roll="-0.14" className={`${dock} left-1/2 top-[66%] w-[min(52vw,27svh)] md:left-[57%] md:top-1/2 md:w-[min(56svh,36vw)] short:left-[74%] short:top-[50%] short:w-[62svh]`}>
           <Image src="/logo.webp" alt="" width={360} height={220} className="hidden h-full w-full object-contain [.no-coin_&]:block" />
         </div>
-        <div data-dock data-at="0.42" data-turn="3.1416" data-roll="-0.14" className={`${dock} left-1/2 top-1/2 w-[70vw] md:w-[min(82svh,60vw)]`} />
-        <div data-dock data-at="0.82" data-until="0.86" data-turn="5.83" data-roll="-0.14" className={`${dock} left-1/2 top-[22%] w-[36vw] md:left-[80%] md:top-1/2 md:w-[min(52svh,30vw)]`} />
+        <div data-dock data-at="0.42" data-turn="3.1416" data-roll="-0.14" className={`${dock} left-1/2 top-1/2 w-[min(70vw,60svh)] md:w-[min(82svh,60vw)] short:w-[70svh]`} />
+        <div data-dock data-at="0.82" data-until="0.86" data-turn="5.83" data-roll="-0.14" className={`${dock} left-1/2 top-[22%] w-[min(36vw,22svh)] md:left-[80%] md:top-1/2 md:w-[min(52svh,30vw)] short:left-[81%] short:top-[54%] short:w-[48svh]`} />
 
-        <div data-one className="absolute inset-x-0 top-20 z-20 flex flex-col justify-between gap-6 px-5 pt-4 md:flex-row md:px-8">
-          <h1 className="max-w-[14ch] text-[clamp(2rem,3.8vw,3.75rem)] uppercase leading-[.98] tracking-[-0.02em]">
+        <div data-one className="absolute inset-x-0 top-20 z-20 flex flex-col justify-between gap-6 px-5 pt-4 md:flex-row md:px-8 short:top-14 short:max-w-[46%] short:!flex-col short:!justify-start short:gap-3">
+          <h1 className="max-w-[14ch] text-[clamp(2rem,3.8vw,3.75rem)] uppercase leading-[.98] tracking-[-0.02em] short:text-[1.75rem]">
             Student startups for real problems.
           </h1>
           <div className="max-w-[17rem]">
@@ -45,8 +45,8 @@ export default function Opening() {
           </div>
         </div>
 
-        <div data-two className="pointer-events-none invisible absolute inset-0 z-20 flex items-end px-5 pb-[9svh] md:items-center md:px-8 md:pb-0">
-          <p className="max-w-[58rem] text-[clamp(1.75rem,4vw,4rem)] leading-[1.12] tracking-[-0.025em] md:max-w-[58vw]">
+        <div data-two className="pointer-events-none invisible absolute inset-0 z-20 flex items-end px-5 pb-[9svh] md:items-center md:px-8 md:pb-0 short:!items-center short:!pb-0 short:pt-10">
+          <p className="max-w-[58rem] text-[clamp(1.75rem,4vw,4rem)] leading-[1.12] tracking-[-0.025em] md:max-w-[58vw] short:!max-w-[60vw] short:text-[1.35rem]">
             {STATEMENT.map((w, i) => (
               <span key={i} data-word>{w} </span>
             ))}

@@ -7,6 +7,8 @@ const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-grotesk", d
 const serif = Instrument_Serif({ subsets: ["latin"], variable: "--font-instrument-serif", weight: "400", display: "swap" });
 
 export const metadata: Metadata = {
+  // link previews need a full address for opengraph-image.png
+  metadataBase: new URL("https://hult-prize-rcciit.vercel.app"),
   title: "Hult Prize - RCC Institute of Information Technology",
   description: "Empowering the next generation of social entrepreneurs at RCCIIT.",
 };
