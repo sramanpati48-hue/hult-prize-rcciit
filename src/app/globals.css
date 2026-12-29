@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+/* Phones held sideways */
+@custom-variant short (@media (height < 33rem) and (orientation: landscape));
+
 /* One dark stage. Colours are flat; no gradients. */
 @theme inline {
   --color-night: #111013;
@@ -19,13 +22,18 @@ html.scrolling { scrollbar-color: var(--color-night) var(--color-heritage); }
   ::-webkit-scrollbar { width: 8px; background: var(--color-heritage); }
   html.scrolling::-webkit-scrollbar-thumb { background: var(--color-night); border-radius: 4px; }
 }
-@media (width < 48rem) { html { --frame: 5px; } }
 
 /* Pink frame with curved corners; on the right it gives way to a scrollbar that takes up space */
 body::after {
   content: ""; position: fixed; z-index: 90; pointer-events: none;
   inset: var(--frame) max(0px, calc(var(--frame) - (100vw - 100%))) var(--frame) var(--frame);
   border-radius: 22px; box-shadow: 0 0 0 100vmax var(--color-heritage);
+}
+/* No frame on phones and tablets */
+@media (pointer: coarse), (width <= 64rem) {
+  html { --frame: 0px; scrollbar-color: transparent transparent; }
+  html.scrolling { scrollbar-color: #4a474f transparent; }
+  body::after { display: none; }
 }
 
 body { @apply text-[#f1efec] antialiased; overflow-x: clip; }
@@ -62,15 +70,41 @@ h1, h2, h3 { font-weight: 400; }
 .step .socket { transition: translate .7s cubic-bezier(.16,1,.3,1), border-color .6s; box-shadow: inset 0 14px 34px #0008; }
 .step:hover .socket { translate: 0 6px; }
 .step:has([data-on]):not(:has(~ .step [data-on])) .socket { border-color: #fff; }
-.step-text { transition: opacity .6s, translate .8s cubic-bezier(.16,1,.3,1); }
+.step-text { pointer-events: none; transition: opacity .6s, translate .8s cubic-bezier(.16,1,.3,1); }
+
+/* The climb. Arches are sized from the room left under the heading, so they never reach it. */
+.step { position: absolute; bottom: 0; left: calc(var(--i) * 25%); width: 25%; height: calc(70% + var(--i) * 10%); padding-inline: .5rem; }
+.step .socket { width: 100%; max-width: min(10rem, 17svh); flex-shrink: 0; }
+.step-text { position: relative; z-index: 20; margin-top: auto; width: 100%; padding: 0 .5rem 1.5rem; }
+.step-num { font-size: clamp(2.25rem, 8svh, 4.5rem); }
 @media (width >= 48rem) {
   .step:not(:has([data-on])) .step-text { opacity: .6; translate: 0 .75rem; }
   .step:hover .step-text { opacity: 1; translate: 0; }
 }
+@media (width >= 48rem) and (height < 44rem), (48rem <= width <= 64rem) {
+  .step { height: calc(79% + var(--i) * 7%); }
+  .step .socket { max-width: min(7rem, 14svh); }
+  .step-text { padding: 0 0 .75rem; }
+  .step-text h3 { font-size: 1.125rem; }
+  .step-text p { font-size: .8125rem; line-height: 1.4; }
+}
+/* Phones: only the step the coin has reached is written out, under the arches */
 @media (width < 48rem) {
+  .step { bottom: 12.5rem; height: calc((100% - 12.5rem) * (.46 + var(--i) * .18)); padding-inline: .25rem; }
   .arch { overflow: visible; }
   .arch::before { border-radius: 999px 999px 0 0; }
-  .step-text { opacity: 0; translate: 0 1rem; pointer-events: none; }
+  .step-text { position: absolute; top: 100%; left: calc(var(--i) * (-100% - .5rem)); width: 400%; padding: 1rem .75rem 0; opacity: 0; translate: 0 1rem; }
+  .step:has([data-on]):not(:has(~ .step [data-on])) .step-text { opacity: 1; translate: 0; }
+}
+/* Sideways phones: arches on the left, the current step beside them */
+@media (height < 33rem) and (orientation: landscape) {
+  .step { bottom: 0; left: calc(var(--i) * 13.5%); width: 13.5%; height: calc(52% + var(--i) * 16%); padding-inline: .2rem; }
+  .arch { overflow: visible; padding: .25rem; }
+  .arch::before { border-radius: 999px 999px 0 0; }
+  .step .socket { max-width: 100%; }
+  .step-text { position: absolute; top: auto; bottom: 0; left: calc((4 - var(--i)) * 100%); width: 300%; padding: 0 0 1rem 1.25rem; opacity: 0; translate: 0 1rem; }
+  .step-text h3 { font-size: 1.25rem; }
+  .step-text p { font-size: .875rem; }
   .step:has([data-on]):not(:has(~ .step [data-on])) .step-text { opacity: 1; translate: 0; }
 }
 

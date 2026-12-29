@@ -13,7 +13,7 @@ export default function Campus() {
           <span data-slide="-1" className={`block ${line}`}>Where the next<span className="sr-only"> team starts</span></span>
         </h2>
         {/* Kept near its real size and shape, so nothing is cropped or blurred */}
-        <div data-grow className="mt-6 w-full max-w-[46rem] overflow-hidden rounded-3xl md:mt-10">
+        <div data-grow className="mt-6 w-full max-w-[min(46rem,110svh)] overflow-hidden rounded-3xl md:mt-10">
           <Image src="/rcciit.webp" alt="RCC Institute of Information Technology building" width={696} height={480} sizes="(min-width: 768px) 736px, 100vw" className="h-auto w-full" />
         </div>
         <p aria-hidden data-slide="1" className={`mt-4 md:mt-8 ${line}`}>team starts</p>
