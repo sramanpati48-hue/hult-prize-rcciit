@@ -38,6 +38,8 @@ body::after {
 }
 
 body { @apply text-[#f1efec] antialiased; overflow-x: clip; }
+/* phones widen the whole page to fit anything that slides in from off screen unless it is clipped here too */
+main { overflow-x: clip; }
 h1, h2, h3 { font-weight: 400; }
 ::selection { background: var(--color-heritage); color: #fff; }
 :focus-visible { outline: 2px solid var(--color-heritage); outline-offset: 4px; }
