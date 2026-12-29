@@ -27,7 +27,7 @@ export default function Opening() {
           hult prize
         </p>
 
-        <div data-dock data-at="0" data-turn="-0.45" data-roll="-0.14" className={`${dock} left-1/2 top-[66%] w-[min(52vw,27svh)] md:left-[57%] md:top-1/2 md:w-[min(56svh,36vw)] short:left-[74%] short:top-[50%] short:w-[62svh]`}>
+        <div data-dock data-at="0" data-turn="-0.45" data-roll="-0.14" className={`${dock} left-1/2 top-[69%] w-[min(52vw,25svh)] md:left-[57%] md:top-1/2 md:w-[min(56svh,36vw)] short:left-[74%] short:top-[50%] short:w-[62svh]`}>
           <Image src="/logo.webp" alt="" width={360} height={220} className="hidden h-full w-full object-contain [.no-coin_&]:block" />
         </div>
         <div data-dock data-at="0.42" data-turn="3.1416" data-roll="-0.14" className={`${dock} left-1/2 top-1/2 w-[min(70vw,60svh)] md:w-[min(82svh,60vw)] short:w-[70svh]`} />
