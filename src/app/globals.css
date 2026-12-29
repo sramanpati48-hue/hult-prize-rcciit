@@ -33,6 +33,7 @@ body::after {
 @media (pointer: coarse), (width <= 64rem) {
   html { --frame: 0px; scrollbar-color: transparent transparent; }
   html.scrolling { scrollbar-color: #4a474f transparent; }
+  ::-webkit-scrollbar { background: transparent; }
   body::after { display: none; }
 }
 
@@ -77,11 +78,11 @@ h1, h2, h3 { font-weight: 400; }
 .step .socket { width: 100%; max-width: min(10rem, 17svh); flex-shrink: 0; }
 .step-text { position: relative; z-index: 20; margin-top: auto; width: 100%; padding: 0 .5rem 1.5rem; }
 .step-num { font-size: clamp(2.25rem, 8svh, 4.5rem); }
-@media (width >= 48rem) {
+@media (width >= 48rem) and (height >= 33rem) {
   .step:not(:has([data-on])) .step-text { opacity: .6; translate: 0 .75rem; }
   .step:hover .step-text { opacity: 1; translate: 0; }
 }
-@media (width >= 48rem) and (height < 44rem), (48rem <= width <= 64rem) {
+@media (width >= 48rem) and (33rem <= height < 44rem), (48rem <= width <= 64rem) and (height >= 33rem) {
   .step { height: calc(79% + var(--i) * 7%); }
   .step .socket { max-width: min(7rem, 14svh); }
   .step-text { padding: 0 0 .75rem; }
