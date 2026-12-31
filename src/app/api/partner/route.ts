@@ -15,7 +15,7 @@ export async function POST(req: Request) {
 
     // Gmail accepts mail only from a signed-in account: the chapter's inbox writes to itself.
     const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, ""); // Google shows it in groups of four
-    if (!pass) throw new Error("GMAIL_APP_PASSWORD is not set (see .env.local)");
+    if (!pass) throw new Error("GMAIL_APP_PASSWORD is not set (see .env)");
 
     // Plain text, so visitor input can never inject HTML into the inbox.
     await nodemailer.createTransport({ service: "gmail", auth: { user: EMAIL, pass } }).sendMail({

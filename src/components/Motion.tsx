@@ -34,7 +34,7 @@ export default function Motion() {
     const all = (s: string) => gsap.utils.toArray<HTMLElement>(s);
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const lenis = new Lenis({ anchors: true, lerp: 0.085 });
+      const lenis = new Lenis({ anchors: true, lerp: 0.085, virtualScroll: () => !document.querySelector("dialog[open]") });
       lenis.on("scroll", ScrollTrigger.update);
       const raf = (time: number) => lenis.raf(time * 1000);
       gsap.ticker.add(raf, false, true); // before anything that reads positions
@@ -62,7 +62,7 @@ export default function Motion() {
       });
 
       // The arches rise out of the floor as the section arrives
-      gsap.from("[data-rise]", { yPercent: 100, stagger: 0.12, ease: "none", scrollTrigger: { trigger: "#how", start: "top 85%", end: "top top", scrub: true } });
+      if (document.getElementById("how")) gsap.from("[data-rise]", { yPercent: 100, stagger: 0.12, ease: "none", scrollTrigger: { trigger: "#how", start: "top 85%", end: "top top", scrub: true } });
 
       // Headline halves slide in from opposite sides around the photo
       all("[data-slide]").forEach((el) => {
@@ -90,6 +90,7 @@ export default function Motion() {
     });
 
     // The opening: first screen leaves, the statement inks in word by word
+    if (!document.getElementById("home")) return;
     gsap
       .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: "#home", start: "top top", end: "bottom bottom", scrub: true } })
       .to("[data-one]", { autoAlpha: 0, y: "-12vh", duration: 0.3 }, 0)

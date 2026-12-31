@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Heart } from "lucide-react";
 
 const LINKS = [
@@ -21,6 +22,7 @@ export default function Footer() {
           {LINKS.map(([label, href]) => (
             <li key={label}><a href={href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">{label}</a></li>
           ))}
+          <li><Link href="/admin" prefetch={false} className="transition-colors hover:text-white">Admin</Link></li>
         </ul>
         <p>© {new Date().getFullYear()} Hult Prize at RCCIIT</p>
       </div>
@@ -28,7 +30,7 @@ export default function Footer() {
         Hult Prize
       </p>
       <p className="flex items-center justify-center gap-1.5 px-5 pb-8 pt-4 text-center text-white/70">
-        Designed with <Heart size={16} role="img" aria-label="love" className="fill-white text-white" /> by the Tech Team ’26
+        Designed with <Heart size={16} role="img" aria-label="love" className="fill-white text-white" /> by the Tech Team ’2026-27
       </p>
     </footer>
   );

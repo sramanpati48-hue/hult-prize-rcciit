@@ -112,7 +112,7 @@ export default function CoinStage() {
     gsap.ticker.add(tick);
 
     const onCoin = (e: PointerEvent) =>
-      Math.hypot(e.clientX - at.x, e.clientY - at.y) < at.d / 2 && !(e.target as Element).closest("a,button,input,select,textarea,label,summary");
+      Math.hypot(e.clientX - at.x, e.clientY - at.y) < at.d / 2 && !(e.target as Element).closest("a,button,input,select,textarea,label,summary,dialog");
     const move = (e: PointerEvent) => {
       mouse.x = e.clientX / innerWidth - 0.5;
       mouse.y = e.clientY / innerHeight - 0.5;

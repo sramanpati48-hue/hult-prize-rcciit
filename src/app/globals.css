@@ -50,6 +50,14 @@ h1, h2, h3 { font-weight: 400; }
   .btn { @apply inline-flex min-h-13 cursor-pointer items-center justify-center gap-3 rounded-full px-8 font-semibold transition-colors duration-500; }
   .field { @apply mt-1 w-full border-b border-white/25 bg-transparent py-3 text-lg font-normal text-white outline-none transition-colors focus:border-heritage; }
 
+  /* Admin form: a grouped block and the inputs inside it */
+  .panel { @apply rounded-3xl bg-[#19181d] p-5; }
+  .box { @apply mt-3 w-full rounded-2xl border border-transparent bg-white/10 px-4 py-3.5 text-base text-white outline-none transition-colors placeholder:text-white/50 hover:bg-white/15 focus:border-white/70; }
+
+  /* Scrolls by touch, wheel or arrows without drawing a bar */
+  .no-bar { scrollbar-width: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+
   /* A recessed slot the coin drops into */
   .socket { aspect-ratio: 1; border-radius: 9999px; border: 1px solid #ffffff33; box-shadow: inset 0 14px 34px #000a; transition: border-color .6s, box-shadow .6s; }
   .socket[data-on] { border-color: var(--color-heritage); box-shadow: inset 0 14px 34px #000a, 0 0 0 10px #ec20881f; }
@@ -61,6 +69,18 @@ h1, h2, h3 { font-weight: 400; }
 .btn:not(:disabled):is(:hover, :focus-visible) { color: #fff; border-color: var(--color-heritage); }
 .btn:not(:disabled):is(:hover, :focus-visible)::before { translate: 0; border-radius: 0; }
 .btn:not(:disabled):active { scale: .96; }
+
+/* Event popup: the page behind is blurred and held still */
+.popup::backdrop { background: #111013b3; backdrop-filter: blur(14px); }
+html:has(dialog[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .popup[open] { animation: popup-in .7s cubic-bezier(.16,1,.3,1); }
+  .rise-in { animation: appear .9s cubic-bezier(.16,1,.3,1) both; }
+}
+@keyframes popup-in { from { opacity: 0; scale: .9; translate: 0 2rem; } }
+
+/* these show focus with their own fill or border */
+.box:focus-visible, .bare:focus-visible { outline: none; }
 
 /* Heading masks must not clip serif descenders */
 [data-split] > div { padding-bottom: .12em; margin-bottom: -.12em; }
@@ -147,7 +167,23 @@ details[open]::details-content { height: auto; }
 @keyframes join-left { from { opacity: 0; translate: -160% 0; rotate: -90deg; } }
 @keyframes join-right { from { opacity: 0; translate: 160% 0; rotate: 90deg; } }
 
+/* Admin studio: film grain over the colour, steps slide in, a new event bursts */
+.grain { opacity: .22; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion: no-preference) {
+  .step-in { animation: step-in .6s cubic-bezier(.16,1,.3,1) both; }
+  .burst { animation: burst 1.4s cubic-bezier(.16,1,.3,1) both; }
+  .pop { animation: pop .9s cubic-bezier(.34,1.45,.64,1) both; }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pre-ring .6s cubic-bezier(.65,0,.35,1) forwards; }
+  .toss { animation: toss .8s cubic-bezier(.6,-.3,.7,1) forwards; }
+}
+@keyframes toss { to { opacity: 0; scale: .2; rotate: 24deg; translate: 0 3rem; } }
+@keyframes step-in { from { opacity: 0; translate: 2.5rem 0; } }
+@keyframes pop { from { opacity: 0; scale: .5; rotate: -8deg; } }
+@keyframes burst { from { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(.4); } to { opacity: 0; transform: rotate(var(--a)) translateY(-16rem) scale(1); } }
+
 @media (prefers-reduced-motion: reduce) {
+  .burst { display: none; }
+  .toss { opacity: .2; }
   *, *::before, *::after { transition-duration: 0s !important; }
   .preloader, .send-plane { display: none; }
 }
