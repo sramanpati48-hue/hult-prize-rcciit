@@ -8,7 +8,7 @@ type Member = {
 
 export const TEAM: Member[] = [
   { name: 'Sraman Pati', role: 'Campus Director', img: '/squad/sraman.webp' },
-  { name: 'Kasturi Bhattacharya', role: 'Deputy Campus Director' },
+  { name: 'Kasturi Bhattacharya', role: 'Deputy Campus Director', img: '/squad/kasturi.webp' },
 ];
 
 export const EMAIL = 'hultprizercciit@gmail.com';

@@ -20,7 +20,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
-      <body className="antialiased">{children}</body>
+      {/* browser extensions add attributes to body before React arrives */}
+      <body className="antialiased" suppressHydrationWarning>{children}</body>
     </html>
   );
 }
