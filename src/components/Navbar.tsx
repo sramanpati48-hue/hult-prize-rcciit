@@ -8,6 +8,7 @@ const navItems = [
   { id: "about", label: "About" },
   { id: "events", label: "Events" },
   { id: "how", label: "How it works" },
+  { id: "gallery", label: "Gallery" },
   { id: "team", label: "Team" },
   { id: "partner", label: "Partner" },
   { id: "contact", label: "Contact" },
@@ -16,8 +17,9 @@ const navItems = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [seen, setActive] = useState("");
-  const home = usePathname() === "/";
-  const active = home ? seen : "events";
+  const pathname = usePathname();
+  const home = pathname === "/";
+  const active = home ? seen : pathname.startsWith("/gallery") ? "gallery" : pathname.startsWith("/events") ? "events" : "";
   // Events has its own page; the rest are sections of the home page
   const href = (id: string) => (id === "events" ? "/events" : home ? `#${id}` : `/#${id}`);
   const [hidden, setHidden] = useState(false);

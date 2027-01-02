@@ -3,6 +3,7 @@ import Preloader from "../components/Preloader";
 import Navbar from "../components/Navbar";
 import Opening from "../components/Opening";
 import Journey from "../components/Journey";
+import Gallery from "../components/Gallery";
 import Stats from "../components/Stats";
 import Campus from "../components/Campus";
 import Squad from "../components/Squad";
@@ -37,6 +38,7 @@ export default async function Page() {
         <Opening />
         <Events events={shown} />
         <Journey />
+        <Gallery />
         <Stats />
         <Campus />
         <Squad />

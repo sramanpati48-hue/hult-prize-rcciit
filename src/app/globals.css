@@ -181,9 +181,47 @@ details[open]::details-content { height: auto; }
 @keyframes pop { from { opacity: 0; scale: .5; rotate: -8deg; } }
 @keyframes burst { from { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(.4); } to { opacity: 0; transform: rotate(var(--a)) translateY(-16rem) scale(1); } }
 
+.gallery-marquee { display: flex; flex-direction: column; gap: 2rem; overflow: hidden; }
+.gallery-track { display: flex; width: max-content; max-width: none; flex-shrink: 0; }
+.gallery-row { display: flex; flex-shrink: 0; gap: 1rem; padding-right: 1rem; }
+.gallery-card {
+  position: relative; display: block; width: 14rem; height: 11rem;
+  overflow: hidden; border-radius: 0; border: 1px solid rgb(255 255 255 / 0.1);
+  background: #19181d;
+  transition: border-color .5s;
+}
+.gallery-card:hover { border-color: var(--color-heritage); }
+.gallery-card-wide { width: 18rem; }
+.gallery-card-grid { width: 100%; height: 13rem; }
+@media (width >= 40rem) {
+  .gallery-card { width: 17rem; height: 12rem; }
+  .gallery-card-wide { width: 23rem; }
+  .gallery-card-grid { height: 15rem; }
+}
+@media (width >= 48rem) {
+  .gallery-marquee { gap: 2.5rem; }
+  .gallery-row { gap: 1.25rem; padding-right: 1.25rem; }
+  .gallery-card { width: 20rem; height: 14rem; }
+  .gallery-card-wide { width: 27rem; }
+  .gallery-card-grid { height: 17rem; }
+}
+@media (width >= 64rem) {
+  .gallery-card { width: 21rem; height: 15rem; }
+  .gallery-card-wide { width: 30rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-track { animation: gallery-marquee-ltr var(--marquee-duration, 32s) linear infinite; will-change: transform; }
+  .gallery-track:has(.gallery-card:hover) { animation-play-state: paused; }
+}
+@keyframes gallery-marquee-ltr {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .burst { display: none; }
   .toss { opacity: .2; }
+  .gallery-marquee { overflow-x: auto; }
   *, *::before, *::after { transition-duration: 0s !important; }
   .preloader, .send-plane { display: none; }
 }
